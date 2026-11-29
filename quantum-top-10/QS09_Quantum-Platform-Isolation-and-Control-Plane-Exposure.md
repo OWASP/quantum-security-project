@@ -83,7 +83,7 @@ Scenario #2: An unauthorised controller operator captures timing or aggregate en
 
 **Reference Links:**
 
-<!-- References re-verified against the papers on 2026-07-29. Mi et al. (CCS 2022) was removed because it demonstrates residual qubit-state leakage across reset operations, not reset-timing or classical-controller leakage; it is relevant to QS08 instead. -->
+<!-- References re-verified against the papers on 2026-07-29. Mi et al. (CCS 2022) was removed from the side-channel material because it demonstrates residual qubit-state leakage across reset operations, not reset-timing or classical-controller leakage. Post-rename that is tenant isolation, which is the other half of this same entry. It does not need re-adding: the reset-operation reference already cited in the isolation half (Xu, Chen, Mi and Szefer, CCS 2023, 10.1145/3576915.3623104) covers the same ground. -->
 
 1. [Xu et al. - Exploration of Power Side-Channel Vulnerabilities in Quantum Computer Controllers (CCS 2023)](https://doi.org/10.1145/3576915.3623118): Demonstrates timing, energy, and power-trace attacks against controller signals, states the physical-access threat model, and evaluates workload-level defences.
 2. [NIST FIPS 140-3 - Security Requirements for Cryptographic Modules](https://csrc.nist.gov/pubs/fips/140-3/final): Classical physical-security framework offering partial conceptual coverage.
