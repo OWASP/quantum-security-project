@@ -19,6 +19,7 @@ Post-Quantum Cryptography is the field of cyber security concerned with updating
 
 Tools and resources that assist with the creation of cryptographic inventories, used to help guide PQC migrations.
 
+- [crypto-readiness-kit](https://github.com/MDGrey33/crypto-readiness-kit) - MIT-licensed Markdown checklist of where cryptography hides (load balancers, SSO and token signing, VPNs, backups, DKIM, firmware), an inventory template that records where each key lives and who owns it, never the key itself, and playbooks for reissuing certificates and rotating keys.
 - [open-crypto-rules](https://github.com/scanoss/open-crypto-rules) - Open source Semgrep/OpenGrep rules for detecting cryptographic usage in source code (currently C, Go & Rust).
 - [pq-audit](http://github.com/mk-scorpiosec/pq-audit) - A tool that evaluates cryptographic posture, infrastructure configuration, and code against NIST PQC standards.
 
