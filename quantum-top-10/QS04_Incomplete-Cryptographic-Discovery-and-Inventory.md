@@ -11,6 +11,7 @@ Organisations cannot migrate cryptography they have not catalogued. Cryptographi
 3. One-off inventories with no automated or scheduled process to keep them current, so they age out within months.
 4. Records that capture algorithm and key length but not key custody, generation, or rotation procedures.
 5. Keys baked into firmware, silicon, or sealed devices that cannot be enumerated through software discovery.
+6. Hardware roots of trust and secure elements may contain keys or cryptographic functions that ordinary software discovery cannot enumerate. Ensure these assets are covered by supplier documentation or another inventory process. Caliptra is one example of a hardware Root of Trust implementation.
 
 **How to Prevent:**
 
