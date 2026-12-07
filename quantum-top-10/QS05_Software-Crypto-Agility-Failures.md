@@ -35,22 +35,23 @@ Scenario #2: A team adds a crypto abstraction layer but never tests rotation. Wh
 
 Scenario #3: An organisation has an abstraction layer, negotiable protocols, and a documented rotation runbook. Therefore, technically it is agile. No accountable owner is assigned to watch the triggers, so a broken parameter set, a CNSA 2.0 milestone, and a binding regulatory deadline all pass unobserved, and the runbook is not opened until an audit forces the question. The exposure is undetected triggers rather than slow execution. By then, the organisation is in breach with a rotation it has never timed against the deadline.
 
-Scenario #4: A team migrates JWT session tokens from ES256 to ML-DSA-65 through its crypto abstraction layer. The larger signature exceeds cookie size limits, so browsers silently discard the cookie and users authenticate successfully but no session is established. Under incident pressure the change is rolled back, leaving the system on a quantum-vulnerable signature scheme until the session design is replaced with one that does not depend on signature size.
+Scenario #4: A team migrates JWT session tokens from ES256 to ML-DSA-65 through its crypto abstraction layer. The larger signature exceeds cookie size limits, so browsers silently discard the cookie and users authenticate successfully but no session is established. Under incident pressure the change is rolled back, leaving the tokens on ES256, whose signatures a CRQC could forge, until the session design is replaced with one that does not depend on signature size.
+
+Scenario #5: A team adopts ML-DSA-44 for its session tokens because it is the only ML-DSA parameter set whose signature leaves room in a 4,096-byte cookie. A cryptanalytic result later breaks ML-DSA-44, and policy requires a move to a stronger parameter set. Neither ML-DSA-65 nor ML-DSA-87 fits, so a rotation the abstraction layer could perform as a configuration change becomes a redesign of session handling, and the tokens stay on the broken parameter set until that redesign ships. No quantum computer is involved: a broken parameter set is the trigger, and the field size is the blocker.
 
 **Reference Links:**
 
-<!-- References verified 2026-07-27 against authoritative primary sources. NCSC has no standalone crypto-agility page; the PQC migration timelines page is the appropriate anchor, and its 2028/2031/2035 milestones were confirmed against the live page. Reference #5 updated: draft-ietf-tls-hybrid-design was published as RFC 9954 in July 2026. -->
+<!-- References verified 2026-07-27 against authoritative primary sources. NCSC has no standalone crypto-agility page; the PQC migration timelines page is the appropriate anchor, and its 2028/2031/2035 milestones were confirmed against the live page. Reference to draft-ietf-tls-hybrid-design removed: the draft was published as RFC 9954 in July 2026 (reference #6). -->
 
 1. [CISA, NSA, NIST - Quantum-Readiness fact sheet](https://www.cisa.gov/resources-tools/resources/quantum-readiness-migration-post-quantum-cryptography): Cryptographic agility recommendation.
 2. [UK NCSC - Timelines for migration to post-quantum cryptography](https://www.ncsc.gov.uk/guidance/pqc-migration-timelines): Agility expectations within PQC migration guidance.
 3. [EU Coordinated Implementation Roadmap for PQC](https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography): Explicit agility expectation.
 4. [IETF PQUIP Working Group](https://datatracker.ietf.org/wg/pquip/about/): Agility documents and migration patterns.
-5. [IETF - Hybrid key exchange in TLS 1.3 (draft-ietf-tls-hybrid-design)](https://datatracker.ietf.org/doc/draft-ietf-tls-hybrid-design/): Hybrid KEM negotiation.
-6. [NIST CSWP 39upd1 - Considerations for Achieving Crypto Agility](https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final): Ownership, measurable agility, resource considerations, and agility-aware design (Sections 6.1 and 6.2).
-7. [RFC 9954 - Hybrid Key Exchange in TLS 1.3](https://www.rfc-editor.org/info/rfc9954): Hybrid KEM negotiation (Informational, July 2026). Supersedes `draft-ietf-tls-hybrid-design`.
-8. [OWASP ASVS 5.0.0 - V3.3 Cookie Setup](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x12-V3-Web-Frontend-Security.md#v33-cookie-setup): Requirement 3.3.5 - browsers do not store cookies whose name and value together exceed 4,096 bytes.
-9. [NIST FIPS 204 (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Key and signature sizes per parameter set (Table 2); an ML-DSA-65 signature is 3,309 bytes (4,412 characters once base64url-encoded).
-10. [RFC 9964 - ML-DSA for JOSE and COSE](https://www.rfc-editor.org/info/rfc9964): Registers ML-DSA-44, ML-DSA-65 and ML-DSA-87 as JWS algorithms (Proposed Standard, May 2026).
+5. [NIST CSWP 39upd1 - Considerations for Achieving Crypto Agility](https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final): Ownership, measurable agility, resource considerations, and agility-aware design (Sections 6.1 and 6.2).
+6. [RFC 9954 - Hybrid Key Exchange in TLS 1.3](https://www.rfc-editor.org/info/rfc9954): Hybrid KEM negotiation (Informational, July 2026). Supersedes `draft-ietf-tls-hybrid-design`.
+7. [OWASP ASVS 5.0.0 - V3.3 Cookie Setup](https://github.com/OWASP/ASVS/blob/v5.0.0_release/5.0/en/0x12-V3-Web-Frontend-Security.md#v33-cookie-setup): Requirement 3.3.5 - browsers do not store cookies whose name and value together exceed 4,096 bytes.
+8. [NIST FIPS 204 (ML-DSA)](https://csrc.nist.gov/pubs/fips/204/final): Key and signature sizes per parameter set (Table 2): ML-DSA-44, ML-DSA-65 and ML-DSA-87 signatures are 2,420, 3,309 and 4,627 bytes (3,227, 4,412 and 6,170 characters once base64url-encoded).
+9. [RFC 9964 - ML-DSA for JOSE and COSE](https://www.rfc-editor.org/info/rfc9964): Registers ML-DSA-44, ML-DSA-65 and ML-DSA-87 as JWS algorithms (Proposed Standard, May 2026).
 
 **Standards and Regulatory Mapping:**
 
