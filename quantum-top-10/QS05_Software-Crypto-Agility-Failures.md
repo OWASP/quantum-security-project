@@ -13,7 +13,7 @@ Symmetric primitives are more quantum-resilient, but "quantum is only a public-k
 3. Embedded devices with no tested path to receive firmware updates that change cryptographic primitives.
 4. Systems that cannot select among ML-KEM-512/768/1024 parameter sets without code changes.
 5. Symmetric weaknesses left unaddressed: AES-128 on long-lived links, truncated MACs, weak KDFs, unsafe key derivation in hybrid KEMs.
-6. Data formats and fields sized for classical keys and signatures, which an abstraction layer cannot resize: signed tokens in cookies and headers, database columns, signed QR codes.
+6. Data formats and fields sized for the keys and signatures of the algorithm currently deployed, which an abstraction layer cannot resize: signed tokens in cookies and headers, database columns, signed QR codes.
 
 **How to Prevent:**
 
@@ -37,7 +37,7 @@ Scenario #3: An organisation has an abstraction layer, negotiable protocols, and
 
 Scenario #4: A team migrates JWT session tokens from ES256 to ML-DSA-65 through its crypto abstraction layer. The larger signature exceeds cookie size limits, so browsers silently discard the cookie and users authenticate successfully but no session is established. Under incident pressure the change is rolled back, leaving the tokens on ES256, whose signatures a CRQC could forge, until the session design is replaced with one that does not depend on signature size.
 
-Scenario #5: A team adopts ML-DSA-44 for its session tokens because it is the only ML-DSA parameter set whose signature leaves room in a 4,096-byte cookie. A cryptanalytic result later breaks ML-DSA-44, and policy requires a move to a stronger parameter set. Neither ML-DSA-65 nor ML-DSA-87 fits, so a rotation the abstraction layer could perform as a configuration change becomes a redesign of session handling, and the tokens stay on the broken parameter set until that redesign ships. No quantum computer is involved: a broken parameter set is the trigger, and the field size is the blocker.
+Scenario #5: A team adopts ML-DSA-44 for its session tokens because it is the only ML-DSA parameter set whose signature leaves room in a 4,096-byte cookie. A cryptanalytic result later lowers ML-DSA-44 below its claimed security category, or a policy such as CNSA 2.0 requires ML-DSA-87, so the tokens must move to a stronger parameter set. Neither ML-DSA-65 nor ML-DSA-87 fits, so a rotation the abstraction layer could perform as a configuration change becomes a redesign of session handling, and the tokens stay on ML-DSA-44 until that redesign ships. No quantum computer is involved: a weakened parameter set or a policy change is the trigger, and the field size is the blocker.
 
 **Reference Links:**
 
