@@ -21,6 +21,7 @@ Tools and resources that assist with the creation of cryptographic inventories, 
 
 - [open-crypto-rules](https://github.com/scanoss/open-crypto-rules) - Open source Semgrep/OpenGrep rules for detecting cryptographic usage in source code (currently C, Go & Rust).
 - [pq-audit](http://github.com/mk-scorpiosec/pq-audit) - A tool that evaluates cryptographic posture, infrastructure configuration, and code against NIST PQC standards.
+- [Post-Quantum Test CLI](https://github.com/justmaaarco/postquantumtest) - Apache-2.0 Go command-line tool that records what an authorized TLS endpoint negotiates with its client, including hybrid ML-KEM groups, and exports it as a CycloneDX 1.6 CBOM. It does not inspect source code.
 
 
 ## PQC Implementations
