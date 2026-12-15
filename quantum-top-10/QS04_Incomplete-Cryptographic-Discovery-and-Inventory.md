@@ -13,7 +13,7 @@ These gaps already cause incidents. An expired certificate left an Equifax traff
 3. Records that list an algorithm but not the key behind it, so a short-lived session key and a decade-old CA key look the same.
 4. Scans that omit what the tool could not read or recognize, so gaps look like "no cryptography here."
 5. Inventories built only from configuration and code, showing what a system supports, not what it uses.
-6. Algorithms recorded one at a time, so AES-encrypted data looks safe even when its key is protected by RSA.
+6. Relationships between algorithms not recorded, so AES-encrypted data looks safe even when its key is protected by RSA.
  
 **How to Prevent:**
  
@@ -27,7 +27,7 @@ These gaps already cause incidents. An expired certificate left an Equifax traff
  
 **Example Attack Scenarios:**
  
-Scenario #1: An organization never inventoried an old intermediate CA. Once a quantum computer can break RSA, attackers forge certificates under it that every system still trusts.
+Scenario #1: An organization never inventoried an old intermediate CA. Once a quantum computer can break RSA or ECC, attackers forge certificates under it that every system still trusts.
  
 Scenario #2: A SaaS provider uses quantum-vulnerable TLS, but the inventory covers only systems the organization runs. Attackers record that traffic now to decrypt it later.
 
