@@ -42,6 +42,7 @@ Tools and resources that assist with the creation of cryptographic inventories, 
 ## Test & Validation
 
 - [OQS Test Servers](https://test.openquantumsafe.org/) - Individual TLS test services for specific PQC algorithms.
+- [ShorList](https://github.com/shorlist/shorlist) - Open, versioned catalogue of the forms in which cryptography appears in source code and configuration (each row with a primary source, plus decoys), with a generator that scores any crypto-inventory or CBOM tool against it. Data CC BY 4.0, code Apache-2.0.
 
 
 ## Training & Education
