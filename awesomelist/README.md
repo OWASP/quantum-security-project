@@ -21,6 +21,7 @@ Tools and resources that assist with the creation of cryptographic inventories, 
 
 - [open-crypto-rules](https://github.com/scanoss/open-crypto-rules) - Open source Semgrep/OpenGrep rules for detecting cryptographic usage in source code (currently C, Go & Rust).
 - [pq-audit](http://github.com/mk-scorpiosec/pq-audit) - A tool that evaluates cryptographic posture, infrastructure configuration, and code against NIST PQC standards.
+- [QuantumSafe Scan](https://github.com/Danny-397/Quantum-Safe-Scan) - Open source CLI and GitHub Action that finds RSA, ECC and Diffie-Hellman use in source code and dependency lockfiles (11 languages) and exports a CycloneDX 1.6 CBOM or SARIF; can also check a live SSH server's key exchange.
 
 
 ## PQC Implementations
